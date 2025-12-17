@@ -1,0 +1,9 @@
+{
+  "medicines": [
+    { "name": "Paracetamol", "price": 10 },
+    { "name": "Crocin", "price": 15 },
+    { "name": "Dolo 650", "price": 20 },
+    { "name": "Azithromycin", "price": 60 },
+    { "name": "Cetrizine", "price": 8 }
+  ]
+}

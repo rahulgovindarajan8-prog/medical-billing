@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Medical Billing</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link type="image/x-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAMAAABF0y+mAAAAUVBMVEVHcEz////////////////////////2/P////////////8Gft3///8IjOESpukMmOXn9f0Os+7U7PuFy/Oi1fXC5/o7ouhxxfFLsuxvuOw8xfZiJITvAAAAC3RSTlMAbplPYUO0/NQVUJMZpEwAAAFmSURBVCiRZZPZsoQgDEQZZwGHJZFNmP//0NtBnKVuv2jVsZPQRKWm1utiNLM2y3VVv1ovxkE65aidufzg+8MdintLRbvH/cNuxp3SudVUnLn9shKnuVPN+qR3YZx2nmZOnhKbUXmVfqW2+CndvU/6IVNdZEjqegJ5avI+uwuMBnWonSwXxmuytkazqqf4wqzJ+ZV2vBdvYX2qBf1oP2xl37bQCib21na9KAMjlSOAF1gInV22qMtGaW4HjK/XgJQdV0CKWrkYBtRpgwLhjFkYoBMoc6NhydVjEDslUAusRzrdfuQDyhrG9z694XSKwaiFERZoZB69iLwg7+UoT51JWtXe/Ki2AYskhNXE9jUGoByHqDHiQ/CZ3szSgNAIHlfGO03sSaDQeWW4bO40GiGBEEYW+7xsWRN4/eDhgFiEc4nWm8FeDeuA+2eF5mrG3KsMgtXkn9U8llpzhPjfUp+/A/L//h3+ANXTIsn4T2MqAAAAAElFTkSuQmCC" rel="icon">
+    <script
+        id="sap-ui-bootstrap"
+        src="https://ui5.sap.com/resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_fiori_3"
+        data-sap-ui-libs="sap.m"
+        data-sap-ui-compatVersion="edge"
+        data-sap-ui-async="true"
+        data-sap-ui-resourceroots='{
+            "medicalBilling": "./"
+        }'>
+    </script>
+
+    <script>
+        sap.ui.getCore().attachInit(function () {
+            new sap.ui.core.ComponentContainer({
+                name: "medicalBilling",
+                async: true
+            }).placeAt("content");
+        });
+    </script>
+</head>
+
+<body class="sapUiBody">
+    <div id="content"></div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+.customHeaderBar {
+    background-color: #354a5f !important; /* blue */
+}
+
+.customHeaderBar .sapMBarPH {
+    background-color: #354a5f !important;
+}
+
+.customHeaderBar .sapMText,
+.customHeaderBar .sapUiIcon {
+    color: #ffffff !important;
+}
+.sapMPageSubHeader {
+    background-color: #ffffff;
+}
+/* ================= SCREEN ================= */
+
+/* Hide print area on screen but keep it renderable */
+.printArea {
+    visibility: hidden;
+    position: absolute;
+    left: -9999px;
+    top: 0;
+}
+
+/* ================= PRINT ================= */
+
+@media print {
+
+    /* Hide everything */
+    body * {
+        visibility: hidden !important;
+    }
+
+    /* Show print area */
+    .printArea,
+    .printArea * {
+        visibility: visible !important;
+    }
+
+    .printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        color: #000;
+    }
+}
+

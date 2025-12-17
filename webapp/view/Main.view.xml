@@ -1,0 +1,141 @@
+<mvc:View
+    controllerName="medicalBilling.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <App>
+        <Page title="Medical Billing" class="sapUiContentPadding sapUiResponsivePadding--header sapUiResponsivePadding--subHeader sapUiResponsivePadding--content sapUiResponsivePadding--footer">
+        <customHeader>
+            <Bar class="customHeaderBar">
+                <contentLeft>
+                    <Image src="https://www.sap.com/dam/application/shared/logos/sap-logo-svg.svg"
+                           width="60px" height="30px"/>
+                    <Text text="Pharmacy Billing" class="sapUiSmallMarginBegin"/>
+                </contentLeft>
+            </Bar>
+        </customHeader>
+        <subHeader>
+                <Bar class="sapUiContentPadding">
+                    <contentLeft>
+                        <Input
+                            id="productInput"
+                            width="30%"
+                            placeholder="Medicine"
+                            showSuggestion="true"
+                            suggest="onSuggest"
+                            suggestionItemSelected="onMedicineSelect"
+                            suggestionItems="{/medicines}">
+                            <suggestionItems>
+                                <core:Item text="{name}" />
+                            </suggestionItems>
+                        </Input>
+                    </contentLeft>
+                    <contentLeft>
+                        <Input
+                            id="patientName"
+                            width="30%"
+                            placeholder="Patient Name"
+                            showSuggestion="true" value="{/patientName}">
+                            <suggestionItems>
+                                <core:Item text="" />
+                            </suggestionItems>
+                        </Input>
+                    </contentLeft>
+                    <contentLeft>
+                        <Input
+                            id="patientAge"
+                            width="15%"
+                            placeholder="Patient Age"
+                            showSuggestion="true" value="{/patientAge}">
+                            <suggestionItems>
+                                <core:Item text="" />
+                            </suggestionItems>
+                        </Input>
+                    </contentLeft>
+                    <contentLeft>
+                    <Button text="Print Bill" icon="sap-icon://print" type="Emphasized" press="onPrintBill" />
+                    </contentLeft>
+                </Bar>
+            </subHeader>
+            <content>
+<!-- Selected Medicines Table -->
+<Table
+    id="medicineTable"
+    class="sapUiContentPadding"
+    items="{/selectedMedicines}" >
+
+    <columns>
+        <Column><Text text="Medicine"/></Column>
+        <Column><Text text="Price"/></Column>
+        <Column><Text text="Qty"/></Column>
+        <Column><Text text="Total"/></Column>
+        <Column><Text text="Action"/></Column>
+    </columns>
+
+    <items>
+        <ColumnListItem>
+            <cells>
+                <Text text="{name}"/>
+                <Text text="₹{price}"/>
+
+                <!-- Quantity -->
+                <Input
+                    type="Number"
+                    value="{qty}"
+                    width="50px"
+                    liveChange="onQtyChange"/>
+
+                <!-- Row Total -->
+                <Text text="₹{total}"/>
+
+                <!-- Remove Button -->
+                <Button
+                    icon="sap-icon://delete"
+                    type="Reject"
+                    press="onRemoveItem"/>
+            </cells>
+        </ColumnListItem>
+    </items>
+</Table>
+
+<!-- Grand Total -->
+<HBox class="sapUiContentPadding" justifyContent="End">
+    <Text text="Grand Total: " class="sapUiContentPadding"/>
+    <Text text="₹{/grandTotal}"/>
+</HBox>
+
+<!-- PRINT AREA -->
+<VBox id="printArea" class="printArea">
+    <Text text="Medical Billing Receipt" class="printTitle"/>
+    <Text text="Patient Name: {/patientName}" />
+    <Text text="Patient Age: {/patientAge}" />
+
+    <Table items="{/selectedMedicines}" class="sapUiSmallMarginTop">
+        <columns>
+            <Column><Text text="Medicine"/></Column>
+            <Column><Text text="Price"/></Column>
+            <Column><Text text="Qty"/></Column>
+            <Column><Text text="Total"/></Column>
+        </columns>
+        <items>
+            <ColumnListItem>
+                <cells>
+                    <Text text="{name}"/>
+                    <Text text="₹{price}"/>
+                    <Text text="{qty}"/>
+                    <Text text="₹{total}"/>
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
+
+    <Text text="Grand Total: ₹{/grandTotal}" class="sapUiMediumMarginTop"/>
+</VBox>
+
+
+            </content>
+        </Page>
+    </App>
+
+</mvc:View>
